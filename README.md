@@ -106,29 +106,6 @@ If any dataset folder is missing, `eda.py` stops at once with a message saying h
 | `noise_twins.png` | 4. Noise and sound |
 | `comparison_maps.png` | 5.3 Comparison |
 
-## The two models
-
-Both start from the zero-order stability formula of one machine, Dataset 25. Each runs 15 test cuts on it, where every test is a new simulation labelled stable or chatter from its spectrum, and returns a stable/chatter map over spindle speed and axial depth.
-
-1. **Sample partitioning** (Schmitz, ASPE 2024).
-   - Draw 10,000 parameter sets between 0.9 and 1.3 times the nominal values, and compute the stability map of each.
-   - Choose each test from the remaining maps: the highest material removal after a stable test, or the chatter frequency after a chatter test.
-   - Keep only the maps that agree with the result.
-2. **Physics-informed KNN** (Schmitz, J. Manufacturing Processes 2024).
-   - Label a 50 rpm × 0.25 mm grid from the formula and train a 5-neighbour classifier on it.
-   - Run stair-step tests at low speed: start at 2,000 rpm and 1 mm, go 1 mm deeper after a stable test, and 500 rpm slower after a chatter test.
-   - Relabel the grid below every stable test and retrain.
-
-Dataset 25 has process damping, which the database's stability boundary ignores. Its stored cuts are therefore scored against what their own signals show: chatter when more than 1 % of the spectral energy lies away from the tooth-passing harmonics.
-
-Expected `results/comparison_table.csv` (from the report):
-
-| Model | Tests | Accuracy | At or below 2,000 rpm | Above 2,000 rpm | G-mean |
-|---|---|---|---|---|---|
-| Formula only | 0 | 46.5 % | 11.5 % | 59.4 % | 58.8 % |
-| Sample partitioning | 15 | 55.8 % | 11.5 % | 72.1 % | 67.3 % |
-| Physics-informed KNN | 15 | 59.7 % | 63.9 % | 58.2 % | 71.3 % |
-
 ## Data
 
 The data comes from the [Digital Machining Database](https://www.kaggle.com/datasets/tonylschmitz/digital-machining-database) by Tony Schmitz (Kaggle, CC BY-ND 4.0). Only the dataset used by the models is included, unmodified:
@@ -143,9 +120,3 @@ The data comes from the [Digital Machining Database](https://www.kaggle.com/data
 
 **Random numbers.** The 10,000 random draws used for the report's partitioning run are saved in `partition_uniforms_seed1.csv`, so the report's results are reproduced exactly. Delete the file to draw fresh samples instead; the test sequence and scores will then change somewhat.
 
-## Differences from the papers
-
-- **Five uncertain inputs.** Sample partitioning uses f_n, k, zeta, k_tc and k_nc, because Dataset 25 has one vibration mode.
-- **KNN depth step of 1 mm instead of 0.5 mm.** With 0.5 mm, Dataset 25 would need about 50 tests before any chatter appears.
-- **15-test budget for both models,** so they compare on equal terms.
-- **Finer slices for partitioning's test cuts.** The database's simulation rounds the depth to its slice thickness, so these tests use finer slices to run at the depth the method asked for.
