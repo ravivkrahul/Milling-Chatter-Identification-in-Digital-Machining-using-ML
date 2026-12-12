@@ -1,0 +1,13 @@
+# Virtual environment (made locally with setup_venv.ps1 / setup_venv.sh)
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Cut index, rebuilt by eda.py from data/mat
+data/grid_index.csv
+
+# The complete database is downloaded separately for eda.py; only Dataset 25 is kept
+data/mat/*
+!data/mat/Dataset 25/
