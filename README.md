@@ -1,8 +1,6 @@
 # Milling Chatter Identification in Digital Machining using ML
 
-Repository: <https://github.com/ravivkrahul/Milling-Chatter-Identification-in-Digital-Machining-using-ML>
-
-Python code for my report *Exploring the Digital Machining Database for Milling Chatter*. It reproduces every plotted figure in the report and the model comparison table. (The two block diagrams in Sections 5.1 and 5.2 were added to the report as images and are not made by this code.)
+This Repo consists of the code files required to run the 2 algorithms. Note: Complete dataset is not used for existing algorithms. EDA is done on complete dataset. To download EDA visit the Kaggle link provided.
 
 ## Files
 
